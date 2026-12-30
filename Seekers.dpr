@@ -18,7 +18,8 @@ uses
   Aptus.Text in 'Aptus\Aptus.Text.pas',
   Aptus.Xml in 'Aptus\Aptus.Xml.pas',
   Game.Settings in 'Game\Game.Settings.pas',
-  Forms.HighScore in 'Forms\Forms.HighScore.pas' {HighScoreForm};
+  Forms.HighScore in 'Forms\Forms.HighScore.pas' {HighScoreForm},
+  Forms.Help in 'Forms\Forms.Help.pas' {HelpForm};
 
 {$R *.res}
 
@@ -28,5 +29,6 @@ begin
   Application.Title := 'Seekers (Aptus 0.1)';
   TStyleManager.TrySetStyle('Windows10 BlackPearl');
   Application.CreateForm(TMainForm, MainForm);
+  Application.CreateForm(THelpForm, HelpForm);
   Application.Run;
 end.

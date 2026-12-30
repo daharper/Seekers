@@ -192,6 +192,10 @@ $(PostBuildEvent)]]></PostBuildEvent>
             <Form>HighScoreForm</Form>
             <FormType>dfm</FormType>
         </DCCReference>
+        <DCCReference Include="Forms\Forms.Help.pas">
+            <Form>HelpForm</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <None Include="hit.wav"/>
         <None Include="tick.wav"/>
         <None Include="capture.wav"/>

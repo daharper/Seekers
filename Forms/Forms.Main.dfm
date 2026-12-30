@@ -36,7 +36,7 @@ object MainForm: TMainForm
     TabOrder = 0
     object Label1: TLabel
       AlignWithMargins = True
-      Left = 86
+      Left = 169
       Top = 12
       Width = 39
       Height = 23
@@ -44,11 +44,12 @@ object MainForm: TMainForm
       Margins.Bottom = 6
       Align = alLeft
       Caption = 'Seekers'
+      ExplicitLeft = 86
       ExplicitHeight = 15
     end
     object Label2: TLabel
       AlignWithMargins = True
-      Left = 186
+      Left = 269
       Top = 12
       Width = 32
       Height = 23
@@ -57,11 +58,12 @@ object MainForm: TMainForm
       Margins.Bottom = 6
       Align = alLeft
       Caption = 'Speed'
+      ExplicitLeft = 186
       ExplicitHeight = 15
     end
     object Label3: TLabel
       AlignWithMargins = True
-      Left = 282
+      Left = 365
       Top = 12
       Width = 48
       Height = 23
@@ -70,11 +72,12 @@ object MainForm: TMainForm
       Margins.Bottom = 6
       Align = alLeft
       Caption = 'Teleports'
+      ExplicitLeft = 282
       ExplicitHeight = 15
     end
     object Label4: TLabel
       AlignWithMargins = True
-      Left = 470
+      Left = 553
       Top = 12
       Width = 64
       Height = 23
@@ -111,7 +114,7 @@ object MainForm: TMainForm
     end
     object Label5: TLabel
       AlignWithMargins = True
-      Left = 386
+      Left = 469
       Top = 12
       Width = 28
       Height = 23
@@ -120,11 +123,12 @@ object MainForm: TMainForm
       Margins.Bottom = 6
       Align = alLeft
       Caption = 'Traps'
+      ExplicitLeft = 386
       ExplicitHeight = 15
     end
     object btnNew: TButton
       AlignWithMargins = True
-      Left = 0
+      Left = 83
       Top = 6
       Width = 75
       Height = 29
@@ -136,10 +140,11 @@ object MainForm: TMainForm
       Caption = 'New'
       TabOrder = 0
       OnClick = btnNewClick
+      ExplicitLeft = 0
     end
     object seCount: TSpinEdit
       AlignWithMargins = True
-      Left = 134
+      Left = 217
       Top = 8
       Width = 43
       Height = 25
@@ -151,10 +156,11 @@ object MainForm: TMainForm
       MinValue = 3
       TabOrder = 1
       Value = 12
+      ExplicitLeft = 134
     end
     object seInterval: TSpinEdit
       AlignWithMargins = True
-      Left = 227
+      Left = 310
       Top = 8
       Width = 46
       Height = 25
@@ -167,10 +173,11 @@ object MainForm: TMainForm
       MinValue = 100
       TabOrder = 2
       Value = 300
+      ExplicitLeft = 227
     end
     object seTeleport: TSpinEdit
       AlignWithMargins = True
-      Left = 339
+      Left = 422
       Top = 8
       Width = 38
       Height = 25
@@ -182,10 +189,11 @@ object MainForm: TMainForm
       MinValue = 0
       TabOrder = 3
       Value = 5
+      ExplicitLeft = 339
     end
     object seOpenLoops: TSpinEdit
       AlignWithMargins = True
-      Left = 543
+      Left = 626
       Top = 8
       Width = 38
       Height = 25
@@ -197,11 +205,11 @@ object MainForm: TMainForm
       MinValue = 0
       TabOrder = 4
       Value = 6
-      ExplicitLeft = 459
+      ExplicitLeft = 543
     end
     object seTraps: TSpinEdit
       AlignWithMargins = True
-      Left = 423
+      Left = 506
       Top = 8
       Width = 38
       Height = 25
@@ -213,7 +221,22 @@ object MainForm: TMainForm
       MinValue = 0
       TabOrder = 5
       Value = 2
-      ExplicitLeft = 490
+      ExplicitLeft = 423
+    end
+    object btnHelp: TButton
+      AlignWithMargins = True
+      Left = 0
+      Top = 6
+      Width = 75
+      Height = 29
+      Margins.Left = 0
+      Margins.Top = 6
+      Margins.Right = 8
+      Margins.Bottom = 6
+      Align = alLeft
+      Caption = 'Help'
+      TabOrder = 6
+      OnClick = btnHelpClick
     end
   end
   object StatusBar: TStatusBar

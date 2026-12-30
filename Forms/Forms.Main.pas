@@ -5,7 +5,7 @@ interface
 uses
   Winapi.Windows, Winapi.Messages, Winapi.MMSystem, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.ExtCtrls, Vcl.Samples.Spin, Vcl.ComCtrls, Vcl.AppEvnts,
-  Game.Maze, Game.Entities, Game.Engine, Game.Events, Game.Settings, Forms.HighScore;
+  Game.Maze, Game.Entities, Game.Engine, Game.Events, Game.Settings, Forms.HighScore, Forms.Help;
 
 type
   TMainForm = class(TForm)
@@ -26,8 +26,10 @@ type
     lblHighScore: TLabel;
     Label5: TLabel;
     seTraps: TSpinEdit;
+    btnHelp: TButton;
 
     procedure ApplicationEventsMessage(var Msg: TMsg; var Handled: Boolean);
+    procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -58,6 +60,7 @@ type
     procedure ShowHighScore;
     procedure LoadSettings;
     procedure SaveSettings;
+    procedure ShowHelp;
 
     property Status: string read GetStatus write SetStatus;
   end;
@@ -171,6 +174,26 @@ begin
 end;
 
 {----------------------------------------------------------------------------------------------------------------------}
+procedure TMainForm.ShowHelp;
+begin
+  var wasRunning := GameTimer.Enabled;
+
+  GameTimer.Enabled := False;
+
+  try
+    THelpForm.Execute;
+  finally
+    GameTimer.Enabled := wasRunning;
+  end;
+end;
+
+{----------------------------------------------------------------------------------------------------------------------}
+procedure TMainForm.btnHelpClick(Sender: TObject);
+begin
+  ShowHelp;
+end;
+
+{----------------------------------------------------------------------------------------------------------------------}
 procedure TMainForm.btnNewClick(Sender: TObject);
 begin
   fHitScreechPending := false;
@@ -191,7 +214,7 @@ end;
 {----------------------------------------------------------------------------------------------------------------------}
 procedure TMainForm.CMDialogKey(var aMessage: TCMDialogKey);
 begin
-  if Assigned(fGame) and (aMessage.CharCode in [VK_UP, VK_DOWN, VK_LEFT, VK_RIGHT, VK_ESCAPE]) then
+  if Assigned(fGame) and (aMessage.CharCode in [VK_UP, VK_DOWN, VK_LEFT, VK_RIGHT, VK_ESCAPE, VK_F1]) then
   begin
     var key: Word := aMessage.CharCode;
 
@@ -208,6 +231,18 @@ end;
 procedure TMainForm.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
   if not Assigned(fGame) then exit;
+
+  if Key = VK_F1 then
+  begin
+    Key := 0;
+
+    ShowHelp;
+
+    InvalidateMaze;
+    UpdateStatus;
+
+    exit;
+  end;
 
   if Key = VK_SPACE then
   begin
