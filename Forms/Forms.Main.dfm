@@ -44,7 +44,6 @@ object MainForm: TMainForm
       Margins.Bottom = 6
       Align = alLeft
       Caption = 'Seekers'
-      ExplicitLeft = 86
       ExplicitHeight = 15
     end
     object Label2: TLabel
@@ -58,7 +57,6 @@ object MainForm: TMainForm
       Margins.Bottom = 6
       Align = alLeft
       Caption = 'Speed'
-      ExplicitLeft = 186
       ExplicitHeight = 15
     end
     object Label3: TLabel
@@ -72,7 +70,6 @@ object MainForm: TMainForm
       Margins.Bottom = 6
       Align = alLeft
       Caption = 'Teleports'
-      ExplicitLeft = 282
       ExplicitHeight = 15
     end
     object Label4: TLabel
@@ -86,7 +83,6 @@ object MainForm: TMainForm
       Margins.Bottom = 6
       Align = alLeft
       Caption = 'Open Loops'
-      ExplicitLeft = 386
       ExplicitHeight = 15
     end
     object lblHighScore: TLabel
@@ -109,7 +105,6 @@ object MainForm: TMainForm
       ParentColor = False
       ParentFont = False
       StyleElements = [seClient, seBorder]
-      ExplicitLeft = 1021
       ExplicitHeight = 19
     end
     object Label5: TLabel
@@ -123,7 +118,6 @@ object MainForm: TMainForm
       Margins.Bottom = 6
       Align = alLeft
       Caption = 'Traps'
-      ExplicitLeft = 386
       ExplicitHeight = 15
     end
     object btnNew: TButton
@@ -140,7 +134,6 @@ object MainForm: TMainForm
       Caption = 'New'
       TabOrder = 0
       OnClick = btnNewClick
-      ExplicitLeft = 0
     end
     object seCount: TSpinEdit
       AlignWithMargins = True
@@ -156,7 +149,6 @@ object MainForm: TMainForm
       MinValue = 3
       TabOrder = 1
       Value = 12
-      ExplicitLeft = 134
     end
     object seInterval: TSpinEdit
       AlignWithMargins = True
@@ -173,7 +165,6 @@ object MainForm: TMainForm
       MinValue = 100
       TabOrder = 2
       Value = 300
-      ExplicitLeft = 227
     end
     object seTeleport: TSpinEdit
       AlignWithMargins = True
@@ -189,7 +180,6 @@ object MainForm: TMainForm
       MinValue = 0
       TabOrder = 3
       Value = 5
-      ExplicitLeft = 339
     end
     object seOpenLoops: TSpinEdit
       AlignWithMargins = True
@@ -205,7 +195,6 @@ object MainForm: TMainForm
       MinValue = 0
       TabOrder = 4
       Value = 6
-      ExplicitLeft = 543
     end
     object seTraps: TSpinEdit
       AlignWithMargins = True
@@ -221,7 +210,6 @@ object MainForm: TMainForm
       MinValue = 0
       TabOrder = 5
       Value = 2
-      ExplicitLeft = 423
     end
     object btnHelp: TButton
       AlignWithMargins = True

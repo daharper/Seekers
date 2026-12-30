@@ -101,9 +101,9 @@ object HelpForm: THelpForm
       'Arrow Keys             Move through the maze'#13#10#13#10'Space           ' +
       '           Teleport to a random nearby passage.'#13#10'               ' +
       '                 May also teleport seekers. '#13#10#13#10'T               ' +
-      '               Please a single-use teleport trap.'#13#10'             ' +
-      '                   Any entity can trigger it.'#13#10#13#10'ESC            ' +
-      '             Return to the entrace without consuming a teleport.'
+      '               Drops a single-use teleport trap.'#13#10'              ' +
+      '                  Any entity can trigger it.'#13#10#13#10'ESC             ' +
+      '            Return to the entrace without consuming a teleport.'
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWhitesmoke
     Font.Height = -16
