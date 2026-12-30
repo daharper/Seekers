@@ -1,0 +1,239 @@
+object MainForm: TMainForm
+  Left = 0
+  Top = 0
+  Caption = 'Seekers (Aptus 0.1)'
+  ClientHeight = 886
+  ClientWidth = 1079
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  KeyPreview = True
+  Position = poMainFormCenter
+  OnClose = FormClose
+  OnKeyDown = FormKeyDown
+  OnShow = FormShow
+  TextHeight = 15
+  object MazePaintBox: TPaintBox
+    Left = 0
+    Top = 41
+    Width = 1079
+    Height = 814
+    Align = alClient
+    OnPaint = MazePaintBoxPaint
+    ExplicitTop = 38
+  end
+  object TopPanel: TPanel
+    Left = 0
+    Top = 0
+    Width = 1079
+    Height = 41
+    Align = alTop
+    BevelOuter = bvNone
+    ShowCaption = False
+    TabOrder = 0
+    object Label1: TLabel
+      AlignWithMargins = True
+      Left = 86
+      Top = 12
+      Width = 39
+      Height = 23
+      Margins.Top = 12
+      Margins.Bottom = 6
+      Align = alLeft
+      Caption = 'Seekers'
+      ExplicitHeight = 15
+    end
+    object Label2: TLabel
+      AlignWithMargins = True
+      Left = 186
+      Top = 12
+      Width = 32
+      Height = 23
+      Margins.Left = 6
+      Margins.Top = 12
+      Margins.Bottom = 6
+      Align = alLeft
+      Caption = 'Speed'
+      ExplicitHeight = 15
+    end
+    object Label3: TLabel
+      AlignWithMargins = True
+      Left = 282
+      Top = 12
+      Width = 48
+      Height = 23
+      Margins.Left = 6
+      Margins.Top = 12
+      Margins.Bottom = 6
+      Align = alLeft
+      Caption = 'Teleports'
+      ExplicitHeight = 15
+    end
+    object Label4: TLabel
+      AlignWithMargins = True
+      Left = 470
+      Top = 12
+      Width = 64
+      Height = 23
+      Margins.Left = 6
+      Margins.Top = 12
+      Margins.Bottom = 6
+      Align = alLeft
+      Caption = 'Open Loops'
+      ExplicitLeft = 386
+      ExplicitHeight = 15
+    end
+    object lblHighScore: TLabel
+      AlignWithMargins = True
+      Left = 1020
+      Top = 12
+      Width = 56
+      Height = 23
+      Margins.Left = 6
+      Margins.Top = 12
+      Margins.Bottom = 6
+      Align = alRight
+      Caption = 'HIGH: 0'
+      Color = clGoldenrod
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = 5261040
+      Font.Height = -16
+      Font.Name = 'Roboto'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+      StyleElements = [seClient, seBorder]
+      ExplicitLeft = 1021
+      ExplicitHeight = 19
+    end
+    object Label5: TLabel
+      AlignWithMargins = True
+      Left = 386
+      Top = 12
+      Width = 28
+      Height = 23
+      Margins.Left = 6
+      Margins.Top = 12
+      Margins.Bottom = 6
+      Align = alLeft
+      Caption = 'Traps'
+      ExplicitHeight = 15
+    end
+    object btnNew: TButton
+      AlignWithMargins = True
+      Left = 0
+      Top = 6
+      Width = 75
+      Height = 29
+      Margins.Left = 0
+      Margins.Top = 6
+      Margins.Right = 8
+      Margins.Bottom = 6
+      Align = alLeft
+      Caption = 'New'
+      TabOrder = 0
+      OnClick = btnNewClick
+    end
+    object seCount: TSpinEdit
+      AlignWithMargins = True
+      Left = 134
+      Top = 8
+      Width = 43
+      Height = 25
+      Margins.Left = 6
+      Margins.Top = 8
+      Margins.Bottom = 8
+      Align = alLeft
+      MaxValue = 25
+      MinValue = 3
+      TabOrder = 1
+      Value = 12
+    end
+    object seInterval: TSpinEdit
+      AlignWithMargins = True
+      Left = 227
+      Top = 8
+      Width = 46
+      Height = 25
+      Margins.Left = 6
+      Margins.Top = 8
+      Margins.Bottom = 8
+      Align = alLeft
+      Increment = 50
+      MaxValue = 1000
+      MinValue = 100
+      TabOrder = 2
+      Value = 300
+    end
+    object seTeleport: TSpinEdit
+      AlignWithMargins = True
+      Left = 339
+      Top = 8
+      Width = 38
+      Height = 25
+      Margins.Left = 6
+      Margins.Top = 8
+      Margins.Bottom = 8
+      Align = alLeft
+      MaxValue = 20
+      MinValue = 0
+      TabOrder = 3
+      Value = 5
+    end
+    object seOpenLoops: TSpinEdit
+      AlignWithMargins = True
+      Left = 543
+      Top = 8
+      Width = 38
+      Height = 25
+      Margins.Left = 6
+      Margins.Top = 8
+      Margins.Bottom = 8
+      Align = alLeft
+      MaxValue = 20
+      MinValue = 0
+      TabOrder = 4
+      Value = 6
+      ExplicitLeft = 459
+    end
+    object seTraps: TSpinEdit
+      AlignWithMargins = True
+      Left = 423
+      Top = 8
+      Width = 38
+      Height = 25
+      Margins.Left = 6
+      Margins.Top = 8
+      Margins.Bottom = 8
+      Align = alLeft
+      MaxValue = 5
+      MinValue = 0
+      TabOrder = 5
+      Value = 2
+      ExplicitLeft = 490
+    end
+  end
+  object StatusBar: TStatusBar
+    AlignWithMargins = True
+    Left = 3
+    Top = 861
+    Width = 1073
+    Height = 22
+    Margins.Top = 6
+    Panels = <>
+    SimplePanel = True
+  end
+  object GameTimer: TTimer
+    OnTimer = GameTimerTimer
+    Left = 432
+    Top = 192
+  end
+  object ApplicationEvents: TApplicationEvents
+    OnMessage = ApplicationEventsMessage
+    Left = 568
+    Top = 128
+  end
+end

@@ -1,0 +1,9 @@
+﻿<Settings>
+  <SeekerCount>12</SeekerCount>
+  <SeekerInterval>300</SeekerInterval>
+  <TeleportCount>5</TeleportCount>
+  <OpenLoops>6</OpenLoops>
+  <HighScore>0</HighScore>
+  <HighScoreName></HighScoreName>
+  <Traps>2</Traps>
+</Settings>
