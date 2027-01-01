@@ -148,7 +148,7 @@ object MainForm: TMainForm
       MaxValue = 25
       MinValue = 3
       TabOrder = 1
-      Value = 12
+      Value = 10
     end
     object seInterval: TSpinEdit
       AlignWithMargins = True
