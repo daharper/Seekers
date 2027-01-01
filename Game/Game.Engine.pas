@@ -47,6 +47,7 @@ type
 
     procedure MoveSeekers;
     procedure CreateSeekers(const aCount: integer);
+    procedure SpawnPenaltySeeker;
     procedure AttackPlayer(const aSeeker: TSeeker);
   public
     property Maze: TMaze read fMaze;
@@ -158,6 +159,7 @@ begin
   if TryTriggerTrap(fPlayer.Position, destination) then
   begin
     fPlayer.Relocate(destination);
+    SpawnPenaltySeeker;
     exit(True);
   end;
 
@@ -351,6 +353,28 @@ begin
 
     candidates.Delete(index);
   end;
+end;
+
+{----------------------------------------------------------------------------------------------------------------------}
+procedure TGameEngine.SpawnPenaltySeeker;
+begin
+  var destination := fMaze.ExitCell;
+
+  Dec(destination.Y);
+
+  if not fMaze.IsPassable(destination) or
+     SeekerAt(destination) or
+     (destination = fPlayer.Position) or
+     fTraps.Contains(destination) then
+  begin
+    if not TryTeleportDestination(fMaze.ExitCell, destination, 2, 5) then exit;
+  end;
+
+  var seeker := TSeeker.Create(fSeekers.Count + 1, destination);
+
+  fSeekers.Add(seeker);
+
+  seeker.Seek(fPlayer.Position);
 end;
 
 {----------------------------------------------------------------------------------------------------------------------}

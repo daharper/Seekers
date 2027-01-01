@@ -91,6 +91,7 @@ type
     procedure PublishAlert;
     procedure NotifyHit(const aLocation: TPoint);
     procedure ProcessHitAlert;
+    procedure Seek(const aLocation: TPoint);
 
     constructor Create(const aId: integer; const aPosition: TPoint);
     destructor Destroy; override;
@@ -327,9 +328,7 @@ procedure TSeeker.OnPlayerSpotted(const aEvent: TPlayerSpottedEvent);
 begin
   if aEvent.SeekerId = fId then exit;
 
-  fTarget := aEvent.Location;
-  fHasTarget := True;
-  fState := ssSeeking;
+  Seek(aEvent.Location);
 end;
 
 {----------------------------------------------------------------------------------------------------------------------}
@@ -361,6 +360,14 @@ begin
 
   if Length(errors) > 0 then
     raise EMulticastInvokeException.Create(errors);
+end;
+
+{----------------------------------------------------------------------------------------------------------------------}
+procedure TSeeker.Seek(const aLocation: TPoint);
+begin
+  fTarget := aLocation;
+  fHasTarget := True;
+  fState := ssSeeking;
 end;
 
 {----------------------------------------------------------------------------------------------------------------------}
